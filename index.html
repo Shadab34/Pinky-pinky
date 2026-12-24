@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe3ef" />
+  <title>Pinky — Princess in Pink</title>
+  <style>
+    :root { --pink:#e85d9e; --deep:#9b376b; --pale:#fff0f6; --ink:#71304f; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 12%, #fff 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 25%, #fff 0 2px, transparent 3px),
+        linear-gradient(135deg,#fff7fb,#ffe2ef 48%,#fff5fa);
+      background-size:54px 54px,72px 72px,auto;
+      display:flex; justify-content:center; padding:30px 14px 50px;
+      overflow-x:hidden;
+    }
+    .wrap { width:min(100%,1000px); text-align:center; }
+    .crown { font-size:42px; filter:drop-shadow(0 4px 8px #d85c9470); }
+    h1 { margin:5px 0 4px; color:var(--deep); font-size:clamp(2.4rem,8vw,4.5rem); font-weight:500; }
+    .subtitle { margin:0 auto 22px; letter-spacing:.16em; text-transform:uppercase; font: bold 11px Arial,sans-serif; color:#bd6590; }
+    .card {
+      background:#ffffffc9; border:1px solid #fff; border-radius:26px;
+      box-shadow:0 18px 55px #b64c7c22; padding:clamp(14px,3vw,26px);
+      backdrop-filter:blur(8px);
+    }
+    .photo-frame {
+      width:min(100%,420px); margin:0 auto 20px; padding:8px;
+      border-radius:22px; background:linear-gradient(135deg,#f5a9cb,#fff,#e98bb8);
+      box-shadow:0 10px 28px #b64c7c25;
+    }
+    .photo-frame img { display:block; width:100%; max-height:520px; object-fit:cover; border-radius:16px; }
+    .ascii-title { color:#b9447c; font-size:1.25rem; margin:18px 0 8px; }
+    .ascii-wrap {
+      width:100%; overflow:auto; background:#fff8fc; border:1px solid #f4c6da;
+      border-radius:16px; padding:12px 8px; text-align:center;
+    }
+    pre {
+      display:inline-block; margin:0; color:#c13f80; font: 5px/5px "Courier New",monospace;
+      white-space:pre; letter-spacing:0; text-align:left;
+    }
+    .quote { margin:22px 0 4px; font-size:clamp(1.1rem,3vw,1.45rem); color:#984268; }
+    .pip { font: bold 13px Arial,sans-serif; letter-spacing:.12em; color:#d04f8c; margin-top:12px; }
+    .heart { display:inline-block; animation:pulse 1.5s infinite; }
+    @keyframes pulse { 50% { transform:scale(1.25); } }
+    .footer { margin-top:16px; font:12px Arial,sans-serif; color:#b46a8d; }
+    @media(max-width:600px) { pre { font-size:3.2px; line-height:3.2px; } .card { padding:12px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="crown">👑</div>
+    <h1>Princess Pinky</h1>
+    <p class="subtitle">A little sparkle · A lot of magic</p>
+
+    <section class="card">
+      <div class="photo-frame">
+        <img id="pinkyPhoto" src="pinky.jpg" alt="Pinky" />
+      </div>
+      <div class="ascii-title">✧ Pinky, in a thousand little characters ✧</div>
+      <div class="ascii-wrap"><pre id="ascii">Loading Pinky's portrait…</pre></div>
+      <p class="quote">“Some people make the world prettier just by being in it.” <span class="heart">💗</span></p>
+      <div class="pip">P I P — PINKY IS PRICELESS</div>
+    </section>
+    <div class="footer">Made with ♡ especially for Pinky</div>
+  </main>
+
+  <script>
+    // Converts pinky.jpg into a shaded ASCII portrait in the browser.
+    const img = document.getElementById("pinkyPhoto");
+    const output = document.getElementById("ascii");
+    const ramp = "@%#*+=-:. "; // dark to light
+
+    function makeAscii() {
+      const maxCols = window.innerWidth < 600 ? 112 : 170;
+      const aspectFix = 0.48; // character cells are taller than they are wide
+      const cols = maxCols;
+      const rows = Math.max(1, Math.round(cols * (img.naturalHeight / img.naturalWidth) * aspectFix));
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently:true });
+      canvas.width = cols; canvas.height = rows;
+      ctx.drawImage(img, 0, 0, cols, rows);
+      const pixels = ctx.getImageData(0, 0, cols, rows).data;
+      let result = "";
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4;
+          const r = pixels[i], g = pixels[i+1], b = pixels[i+2];
+          const brightness = 0.299*r + 0.587*g + 0.114*b;
+          const index = Math.min(ramp.length - 1, Math.floor((brightness / 255) * (ramp.length - 1)));
+          result += ramp[index];
+        }
+        result += "\n";
+      }
+      output.textContent = result;
+    }
+    img.addEventListener("load", makeAscii);
+    img.addEventListener("error", () => {
+      output.textContent = "Couldn't find pinky.jpg — keep the photo beside index.html and name it pinky.jpg.";
+    });
+    window.addEventListener("resize", () => { if (img.complete && img.naturalWidth) makeAscii(); });
+    if (img.complete && img.naturalWidth) makeAscii();
+  </script>
+</body>
+</html>
