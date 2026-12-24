@@ -4,23 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#ffe5f0">
-
+<meta name="theme-color" content="#000000">
 <title>A Surprise for Pinky 👑</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
   width: 100%;
-  min-height: 100%;
+  height: 100%;
+  background: #000;
   font-family: Georgia, serif;
 }
 
-/* FIRST SCREEN */
+/* OPENING SCREEN */
 
 #intro {
   position: fixed;
@@ -34,7 +32,7 @@ html, body {
   text-align: center;
   padding: 25px;
   z-index: 10;
-  transition: opacity 1s ease;
+  transition: opacity 1.2s ease;
 }
 
 .intro-content {
@@ -82,7 +80,7 @@ html, body {
   font-size: 14px;
 }
 
-/* BLACK REVEAL SCREEN */
+/* REVEAL SCREEN */
 
 #surprise {
   position: fixed;
@@ -100,7 +98,7 @@ html, body {
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 1.3s ease;
+  transition: opacity 1.5s ease;
   z-index: 20;
 }
 
@@ -116,11 +114,11 @@ body.revealed #intro {
 
 .top-message {
   text-align: center;
-  color: #ff9ecb;
+  color: #ffafd0;
   font-size: clamp(17px,5vw,23px);
   margin-bottom: 12px;
   opacity: 0;
-  transition: opacity 1.5s ease;
+  transition: opacity 2s ease;
 }
 
 body.revealed .top-message {
@@ -155,16 +153,17 @@ body.revealed .top-message {
 .ascii-row {
   display: block;
   opacity: 0;
-  filter: blur(5px);
-  animation: formFace .7s ease forwards;
+  filter: blur(7px);
+  transform: translateY(8px);
+  animation: formFace 0.95s ease forwards;
   animation-delay: var(--delay);
 }
 
 @keyframes formFace {
   0% {
     opacity: 0;
-    filter: blur(5px);
-    transform: translateY(5px);
+    filter: blur(7px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
@@ -179,7 +178,7 @@ body.revealed .top-message {
   text-align: center;
   margin-top: 15px;
   opacity: 0;
-  transform: translateY(15px);
+  transform: translateY(20px);
   transition: all 2s ease;
 }
 
@@ -189,7 +188,7 @@ body.revealed .top-message {
 }
 
 .final-title {
-  color: #ff8fbe;
+  color: #ff9fc7;
   font-size: clamp(23px,6vw,35px);
   margin: 5px;
 }
@@ -198,10 +197,11 @@ body.revealed .top-message {
   color: #fff0f7;
   font-size: clamp(13px,3.5vw,17px);
   margin: 10px;
+  line-height: 1.5;
 }
 
 .final-pip {
-  color: #ff8fbe;
+  color: #ff9fc7;
   font-family: Arial,sans-serif;
   letter-spacing: 4px;
   font-weight: bold;
@@ -222,7 +222,7 @@ body.revealed .top-message {
   50% { transform: translateY(-10px); }
 }
 
-/* MOBILE */
+/* PHONE DISPLAY */
 
 @media(max-width:600px) {
   #surprise {
@@ -253,13 +253,10 @@ body.revealed .top-message {
     margin-top: 8px;
   }
 }
-
 </style>
 </head>
 
 <body>
-
-<!-- ORIGINAL IMAGE IS NEVER DISPLAYED -->
 
 <img
   id="sourceImage"
@@ -268,10 +265,9 @@ body.revealed .top-message {
   style="display:none"
 >
 
-<!-- INTRODUCTION -->
+<!-- OPENING -->
 
 <section id="intro">
-
   <div class="intro-content">
 
     <div class="crown">👑</div>
@@ -294,10 +290,9 @@ body.revealed .top-message {
     </p>
 
   </div>
-
 </section>
 
-<!-- SURPRISE -->
+<!-- BLACK REVEAL -->
 
 <section id="surprise">
 
@@ -316,14 +311,15 @@ body.revealed .top-message {
     </h2>
 
     <p class="final-subtitle">
-      Some smiles make the world beautiful. Yours is one of them. 💗
+      Some smiles make the world beautiful.
+      Yours is one of them. 💗
     </p>
 
     <div class="final-pip">
       P I P — PINKY IS PRICELESS
     </div>
 
-    <p style="color:#ff9ecb;font-size:20px">
+    <p style="color:#ffafd0;font-size:20px">
       <span class="heart">♥</span>
       Made with love
       <span class="heart">♥</span>
@@ -343,25 +339,23 @@ let started = false;
 
 const chars = "@@%%##**++==--::..  ";
 
-/* GENERATE COLOURED ASCII */
+/* CREATE BRIGHTER COLOURED ASCII */
 
 function generatePortrait() {
 
   if (!img.naturalWidth) {
-    alert("Please check pinky.jpg in your GitHub repository.");
+    alert("Please upload pinky.jpg beside index.html.");
     return;
   }
 
   const mobile = window.innerWidth < 600;
-
   const columns = mobile ? 180 : 250;
 
   const canvas = document.createElement("canvas");
+
   const ctx = canvas.getContext("2d", {
     willReadFrequently: true
   });
-
-  // Remove the white side margins from the original photo
 
   const cropX = img.naturalWidth * 0.075;
   const cropWidth = img.naturalWidth * 0.85;
@@ -401,14 +395,18 @@ function generatePortrait() {
       let g = data[i + 1];
       let b = data[i + 2];
 
-      // Enhance contrast for facial details
-
       const brightness =
         0.299*r + 0.587*g + 0.114*b;
 
+      // BRIGHTNESS BOOST
+      // Lift shadows and improve facial recognition
+
       const adjusted = Math.max(
         0,
-        Math.min(255, (brightness - 120) * 1.55 + 120)
+        Math.min(
+          255,
+          (brightness - 85) * 1.55 + 150
+        )
       );
 
       const factor = adjusted / (brightness || 1);
@@ -417,24 +415,31 @@ function generatePortrait() {
       g = Math.min(255, g * factor);
       b = Math.min(255, b * factor);
 
-      // Preserve original colour tones
+      // Slight colour enhancement
 
-      const index = Math.min(
+      r = Math.min(255, r * 1.08 + 5);
+      g = Math.min(255, g * 1.08 + 5);
+      b = Math.min(255, b * 1.08 + 5);
+
+      // Use enhanced brightness for character density
+
+      const charIndex = Math.min(
         chars.length - 1,
         Math.floor(
-          brightness / 255 * (chars.length - 1)
+          adjusted / 255 * (chars.length - 1)
         )
       );
 
-      const character = chars[index];
+      const character = chars[charIndex];
 
       line +=
         `<span style="color:rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})">${character}</span>`;
     }
 
-    // Every row appears with a progressive delay
+    // SLOW 0.75x REVEAL
+    // Each row begins 19ms after the previous row
 
-    const delay = (y * 14);
+    const delay = y * 19;
 
     html +=
       `<span class="ascii-row" style="--delay:${delay}ms">${line}</span>`;
@@ -442,47 +447,48 @@ function generatePortrait() {
 
   ascii.innerHTML = html;
 
-  // Show final message after the portrait forms
+  // Show final message after portrait animation finishes
 
-  const totalTime = rows * 14 + 1500;
+  const totalTime = rows * 19 + 1800;
 
   setTimeout(() => {
+
     document.getElementById("final-message")
       .classList.add("show");
+
   }, totalTime);
 }
 
-/* BUTTON ACTION */
+/* BUTTON CLICK */
 
 button.addEventListener("click", function() {
 
   if (started) return;
 
   started = true;
-
   button.disabled = true;
 
   // Turn screen black
 
   document.body.classList.add("revealed");
 
-  // Generate portrait
+  // Start portrait formation
 
   setTimeout(() => {
 
     generatePortrait();
 
-  }, 1200);
+  }, 1500);
 
 });
 
-/* CHECK IMAGE */
+/* IMAGE CHECK */
 
 img.addEventListener("error", function() {
 
   button.addEventListener("click", function() {
     if (!img.naturalWidth) {
-      alert("Image missing! Upload pinky.jpg beside index.html.");
+      alert("Image missing! Upload pinky.jpg.");
     }
   }, {once:true});
 
