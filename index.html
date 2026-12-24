@@ -4,359 +4,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffe5f0">
+
 <title>Princess Pinky 👑</title>
 
 <style>
-* { box-sizing:border-box; }
-
-html,body {
-  margin:0;
-  width:100%;
-  min-height:100%;
-  background:#000;
-  font-family:Georgia,serif;
+* {
+  box-sizing: border-box;
 }
 
-/* INTRO */
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #000;
+  font-family: Georgia, serif;
+}
+
+/* OPENING SCREEN */
 
 #intro {
-  position:fixed;
-  inset:0;
-  min-height:100vh;
-  min-height:100dvh;
-  background:linear-gradient(145deg,#ffe4ef,#fff5fa,#ffd0e5);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:24px;
-  z-index:10;
-  transition:opacity 1.2s;
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(145deg,#ffe4ef,#fff5fa,#ffd0e5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 10;
+  transition: opacity 1.2s;
 }
 
-.intro-content { max-width:420px; }
+.intro-content {
+  max-width: 420px;
+  width: 100%;
+}
 
 .crown {
-  font-size:78px;
-  animation:float 2s infinite;
+  font-size: 78px;
+  animation: float 2s infinite;
 }
 
 .intro-title {
-  font-size:clamp(40px,12vw,58px);
-  color:#b33e78;
-  font-weight:normal;
-  margin:18px 0;
+  font-size: clamp(40px,12vw,58px);
+  color: #b33e78;
+  font-weight: normal;
+  margin: 18px 0;
 }
 
 .intro-subtitle {
-  font:12px/2 Arial;
-  letter-spacing:3px;
-  color:#a65b80;
-  margin-bottom:45px;
+  font: 12px/2 Arial,sans-serif;
+  letter-spacing: 3px;
+  color: #a65b80;
+  margin-bottom: 45px;
 }
 
 .open-button {
-  border:0;
-  border-radius:50px;
-  padding:18px 32px;
-  background:linear-gradient(135deg,#ec79ae,#c83e83);
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-  box-shadow:0 8px 25px #c34c8555;
-  animation:pulse 1.8s infinite;
+  border: 0;
+  border-radius: 50px;
+  padding: 18px 32px;
+  background: linear-gradient(135deg,#ec79ae,#c83e83);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 8px 25px #c34c8555;
+  animation: pulse 1.8s infinite;
+  cursor: pointer;
 }
 
 .intro-footer {
-  color:#b16b8d;
-  margin-top:45px;
+  color: #b16b8d;
+  margin-top: 45px;
 }
 
-/* MAIN SCREEN */
+/* BLACK SURPRISE SCREEN */
 
 #surprise {
-  position:fixed;
-  inset:0;
-  height:100%;
-  height:100dvh;
-  background:#000;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  visibility:hidden;
-  opacity:0;
-  padding:10px 4px;
-  transition:opacity 1.5s;
-  z-index:20;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  padding: 10px 4px;
+  transition: opacity 1.5s;
+  z-index: 20;
 }
 
 body.revealed #surprise {
-  visibility:visible;
-  opacity:1;
+  visibility: visible;
+  opacity: 1;
 }
 
 body.revealed #intro {
-  opacity:0;
-  pointer-events:none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .top-message {
-  color:#ffacd0;
-  text-align:center;
-  font-size:clamp(16px,4.5vw,23px);
-  line-height:1.4;
-  margin:0 10px 15px;
-  opacity:0;
-  transition:opacity 2s;
-  z-index:3;
+  color: #ffacd0;
+  text-align: center;
+  font-size: clamp(16px,4.5vw,23px);
+  line-height: 1.4;
+  margin: 0 10px 15px;
+  opacity: 0;
+  transition: opacity 2s;
+  z-index: 3;
 }
 
 body.revealed .top-message {
-  opacity:1;
+  opacity: 1;
 }
 
-/* PORTRAIT AREA */
+/* PORTRAIT */
 
 #portrait-area {
-  width:100%;
-  max-width:650px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 1 auto;
-  min-height:0;
-  overflow:visible;
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: visible;
 }
 
 #ascii {
-  margin:0;
-  position:relative;
-  z-index:2;
-  white-space:pre;
-  text-align:left;
-  font-family:"Courier New",monospace;
-  font-size:clamp(2px,.82vw,4px);
-  line-height:1.08;
-  font-weight:bold;
-  letter-spacing:0;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  white-space: pre;
+  text-align: left;
+  font-family: "Courier New", monospace;
+  font-size: clamp(2px,.82vw,4px);
+  line-height: 1.08;
+  font-weight: bold;
+  letter-spacing: 0;
 }
 
+/* ASCII FORMATION */
+
 .ascii-row {
-  display:block;
-  opacity:0;
-  filter:blur(5px);
-  transform:translateY(5px);
-  animation:formFace .85s ease forwards;
-  animation-delay:var(--delay);
+  display: block;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(5px);
+  animation: formFace .85s ease forwards;
+  animation-delay: var(--delay);
 }
 
 @keyframes formFace {
   to {
-    opacity:1;
-    filter:blur(0);
-    transform:translateY(0);
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
-/* TORNADO PARTICLES */
+/* TORNADO */
 
 #tornado {
-  position:absolute;
-  inset:-30px;
-  z-index:4;
-  pointer-events:none;
-  overflow:visible;
+  position: absolute;
+  inset: -30px;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
 }
 
 .tornado-particle {
-  position:absolute;
-  left:50%;
-  top:50%;
-  font-size:15px;
-  color:#ffacd0;
-  text-shadow:0 0 10px #ff5ca9,0 0 20px white;
-  animation:spiral 2.8s ease-in forwards;
-  opacity:0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 15px;
+  color: #ffacd0;
+  text-shadow: 0 0 10px #ff5ca9,0 0 20px white;
+  animation: spiral 2.8s ease-in forwards;
+  opacity: 0;
 }
 
 @keyframes spiral {
   0% {
-    opacity:0;
-    transform:
-      rotate(0deg)
-      translateX(var(--radius))
-      scale(0.2);
+    opacity: 0;
+    transform: rotate(0deg)
+      translateX(var(--radius)) scale(.2);
   }
-  25% { opacity:1; }
-  75% { opacity:1; }
+  25% { opacity: 1; }
+  75% { opacity: 1; }
   100% {
-    opacity:0;
-    transform:
-      rotate(1080deg)
-      translateX(0)
-      scale(1.5);
+    opacity: 0;
+    transform: rotate(1080deg)
+      translateX(0) scale(1.5);
   }
 }
 
 /* WINGS */
 
 .wing {
-  position:absolute;
-  top:38%;
-  z-index:5;
-  font-size:clamp(35px,10vw,75px);
-  opacity:0;
-  filter:drop-shadow(0 0 12px #ff8ac4);
-  pointer-events:none;
+  position: absolute;
+  top: 38%;
+  z-index: 5;
+  font-size: clamp(35px,10vw,75px);
+  opacity: 0;
+  filter: drop-shadow(0 0 12px #ff8ac4);
+  pointer-events: none;
 }
 
-.wing.left { left:-8px; }
-.wing.right { right:-8px; }
+.wing.left { left: -8px; }
+.wing.right { right: -8px; }
 
 .wing.open-left {
-  animation:wingLeft 2.5s ease forwards;
+  animation: wingLeft 2.5s ease forwards;
 }
 
 .wing.open-right {
-  animation:wingRight 2.5s ease forwards;
+  animation: wingRight 2.5s ease forwards;
 }
 
 @keyframes wingLeft {
-  0% { opacity:0; transform:translateX(35px) scale(.2) rotate(35deg); }
-  60% { opacity:1; }
-  100% { opacity:.85; transform:translateX(0) scale(1) rotate(-12deg); }
+  0% {
+    opacity: 0;
+    transform: translateX(35px) scale(.2) rotate(35deg);
+  }
+  60% { opacity: 1; }
+  100% {
+    opacity: .85;
+    transform: translateX(0) scale(1) rotate(-12deg);
+  }
 }
 
 @keyframes wingRight {
-  0% { opacity:0; transform:translateX(-35px) scale(.2) rotate(-35deg); }
-  60% { opacity:1; }
-  100% { opacity:.85; transform:translateX(0) scale(1) rotate(12deg); }
+  0% {
+    opacity: 0;
+    transform: translateX(-35px) scale(.2) rotate(-35deg);
+  }
+  60% { opacity: 1; }
+  100% {
+    opacity: .85;
+    transform: translateX(0) scale(1) rotate(12deg);
+  }
 }
 
-/* WATER RIPPLES */
+/* WATER RIPPLE */
 
 .ripple {
-  position:absolute;
-  width:35px;
-  height:35px;
-  border:2px solid #ffacd0;
-  border-radius:50%;
-  left:50%;
-  top:50%;
-  transform:translate(-50%,-50%);
-  opacity:0;
-  pointer-events:none;
-  z-index:1;
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  border: 2px solid #ffacd0;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .ripple.active {
-  animation:water 3s ease-out infinite;
+  animation: water 3s ease-out infinite;
 }
 
-.ripple:nth-child(2) { animation-delay:1s; }
-.ripple:nth-child(3) { animation-delay:2s; }
+.ripple:nth-child(2) { animation-delay: 1s; }
+.ripple:nth-child(3) { animation-delay: 2s; }
 
 @keyframes water {
   0% {
-    width:30px;
-    height:30px;
-    opacity:.8;
-    box-shadow:0 0 12px #ff8ac4;
+    width: 30px;
+    height: 30px;
+    opacity: .8;
+    box-shadow: 0 0 12px #ff8ac4;
   }
   100% {
-    width:min(95vw,650px);
-    height:min(95vw,650px);
-    opacity:0;
+    width: min(95vw,650px);
+    height: min(95vw,650px);
+    opacity: 0;
   }
 }
 
 /* FINAL MESSAGE */
 
 #final-message {
-  text-align:center;
-  margin-top:15px;
-  opacity:0;
-  transform:translateY(20px);
-  transition:all 2s;
-  z-index:3;
+  text-align: center;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 2s;
+  z-index: 3;
 }
 
 #final-message.show {
-  opacity:1;
-  transform:translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .final-title {
-  color:#ff9fc7;
-  font-size:clamp(23px,6vw,35px);
-  margin:5px;
+  color: #ff9fc7;
+  font-size: clamp(23px,6vw,35px);
+  margin: 5px;
 }
 
 .final-subtitle {
-  color:#fff;
-  font-size:clamp(13px,3.5vw,17px);
-  line-height:1.5;
-  margin:10px;
+  color: #fff;
+  font-size: clamp(13px,3.5vw,17px);
+  line-height: 1.5;
+  margin: 10px;
 }
 
 .final-pip {
-  color:#ff9fc7;
-  font:bold 13px Arial;
-  letter-spacing:4px;
-  margin-top:17px;
+  color: #ff9fc7;
+  font: bold 13px Arial,sans-serif;
+  letter-spacing: 4px;
+  margin-top: 17px;
 }
 
 .heart {
-  display:inline-block;
-  animation:pulse 1.3s infinite;
+  display: inline-block;
+  animation: pulse 1.3s infinite;
 }
 
 @keyframes pulse {
-  50% { transform:scale(1.15); }
+  50% { transform: scale(1.15); }
 }
 
 @keyframes float {
-  50% { transform:translateY(-10px); }
+  50% { transform: translateY(-10px); }
 }
 
 /* MOBILE */
 
 @media(max-width:600px) {
   #ascii {
-    font-size:2.55px;
-    line-height:1.12;
+    font-size: 2.55px;
+    line-height: 1.12;
   }
 
-  #surprise { padding:8px 2px; }
-  .top-message { margin-bottom:15px; }
+  #surprise {
+    padding: 8px 2px;
+  }
+
+  .top-message {
+    margin-bottom: 15px;
+  }
 }
 
 @media(max-height:700px) {
   #ascii {
-    font-size:2.2px;
-    line-height:1.05;
+    font-size: 2.2px;
+    line-height: 1.05;
   }
-  #final-message { margin-top:6px; }
+
+  #final-message {
+    margin-top: 6px;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
-<img id="sourceImage" src="pinky.jpg" alt="" style="display:none">
+<!-- ORIGINAL PHOTO - USED ONLY FOR PROCESSING -->
 
-<!-- INTRO SCREEN -->
+<img
+  id="sourceImage"
+  src="pinky.jpg"
+  alt=""
+  style="display:none"
+>
+
+<!-- OPENING -->
 
 <section id="intro">
+
   <div class="intro-content">
 
     <div class="crown">👑</div>
 
-    <h1 class="intro-title">Princess Pinky</h1>
+    <h1 class="intro-title">
+      Princess Pinky
+    </h1>
 
     <p class="intro-subtitle">
       A LITTLE SPARKLE<br>
@@ -372,6 +409,7 @@ body.revealed .top-message {
     </p>
 
   </div>
+
 </section>
 
 <!-- SURPRISE -->
@@ -429,8 +467,6 @@ const button = document.getElementById("openButton");
 
 let started = false;
 
-const chars = "@@%%##**++==--::..  ";
-
 /* TORNADO EFFECT */
 
 function createTornado() {
@@ -448,7 +484,6 @@ function createTornado() {
     p.textContent =
       symbols[Math.floor(Math.random()*symbols.length)];
 
-    const angle = Math.random()*360;
     const radius = 65 + Math.random()*190;
 
     p.style.setProperty("--radius",radius+"px");
@@ -470,7 +505,92 @@ function createTornado() {
   });
 }
 
-/* BRIGHT COLOURED ASCII PORTRAIT */
+/* RGB TO HSL BRIGHTNESS ENHANCEMENT */
+
+function brightenColor(r,g,b) {
+
+  r /= 255;
+  g /= 255;
+  b /= 255;
+
+  const max = Math.max(r,g,b);
+  const min = Math.min(r,g,b);
+
+  let h = 0;
+  let s = 0;
+  let l = (max+min)/2;
+
+  if(max !== min) {
+
+    const d = max-min;
+
+    s = l > .5
+      ? d/(2-max-min)
+      : d/(max+min);
+
+    switch(max) {
+
+      case r:
+        h = (g-b)/d+(g<b?6:0);
+        break;
+
+      case g:
+        h = (b-r)/d+2;
+        break;
+
+      case b:
+        h = (r-g)/d+4;
+        break;
+    }
+
+    h /= 6;
+  }
+
+  // Lift shadows while preserving colour
+
+  l = Math.max(.58,Math.min(.88,l*1.35));
+
+  s = Math.min(1,s*1.18);
+
+  let rr,gg,bb;
+
+  if(s===0) {
+
+    rr=gg=bb=l;
+
+  } else {
+
+    const q = l<.5
+      ? l*(1+s)
+      : l+s-l*s;
+
+    const p=2*l-q;
+
+    function hue(t) {
+
+      if(t<0) t+=1;
+      if(t>1) t-=1;
+
+      if(t<1/6) return p+(q-p)*6*t;
+      if(t<1/2) return q;
+      if(t<2/3) return p+(q-p)*(2/3-t)*6;
+
+      return p;
+    }
+
+    rr=hue(h+1/3);
+    gg=hue(h);
+    bb=hue(h-1/3);
+  }
+
+  return [
+    Math.round(rr*255),
+    Math.round(gg*255),
+    Math.round(bb*255)
+  ];
+}
+
+/* GENERATE HIGH-DETAIL ASCII PORTRAIT */
 
 function generatePortrait() {
 
@@ -479,24 +599,28 @@ function generatePortrait() {
     return;
   }
 
+  // Higher resolution on phones
+
   const mobile = window.innerWidth < 600;
-  const columns = mobile ? 180 : 250;
+  const columns = mobile ? 240 : 320;
 
   const canvas = document.createElement("canvas");
 
-  const ctx = canvas.getContext("2d", {
+  const ctx = canvas.getContext("2d",{
     willReadFrequently:true
   });
 
-  const cropX = img.naturalWidth*0.075;
-  const cropWidth = img.naturalWidth*0.85;
+  // Crop white side margins
+
+  const cropX = img.naturalWidth*.075;
+  const cropWidth = img.naturalWidth*.85;
 
   const rows = Math.round(
-    columns*(img.naturalHeight/cropWidth)*0.55
+    columns*(img.naturalHeight/cropWidth)*.55
   );
 
-  canvas.width = columns;
-  canvas.height = rows;
+  canvas.width=columns;
+  canvas.height=rows;
 
   ctx.drawImage(
     img,
@@ -506,71 +630,52 @@ function generatePortrait() {
     columns,rows
   );
 
-  const data = ctx.getImageData(
+  const data=ctx.getImageData(
     0,0,columns,rows
   ).data;
 
-  let html = "";
+  // Dense character palette
+
+  const chars = "@@##%%88&&**oo==++::--..  ";
+
+  let html="";
 
   for(let y=0;y<rows;y++) {
 
-    let line = "";
+    let line="";
 
     for(let x=0;x<columns;x++) {
 
       const i=(y*columns+x)*4;
 
-      let r=data[i];
-      let g=data[i+1];
-      let b=data[i+2];
+      const r=data[i];
+      const g=data[i+1];
+      const b=data[i+2];
 
-      // Original brightness
+      const brightness =
+        .299*r+.587*g+.114*b;
 
-      const original =
-        0.299*r+0.587*g+0.114*b;
+      // Retain original RGB colour tones,
+      // but lift dark pixels significantly.
 
-      // STRONG SHADOW LIFTING
-      // Makes dark hair and facial shadows visible
+      const [nr,ng,nb]=brightenColor(r,g,b);
 
-      const lift = value =>
-        255*Math.pow(value/255,0.58);
+      // Use original brightness for facial contrast
 
-      r=lift(r);
-      g=lift(g);
-      b=lift(b);
-
-      // Mix with white to make every character visible
-      // while retaining original colour information
-
-      const mix = 0.48;
-
-      r=r*(1-mix)+255*mix;
-      g=g*(1-mix)+255*mix;
-      b=b*(1-mix)+255*mix;
-
-      // Slight colour enhancement
-
-      const max = Math.max(r,g,b);
-      const min = Math.min(r,g,b);
-
-      r=Math.min(255,r+(r-min)*0.10);
-      g=Math.min(255,g+(g-min)*0.10);
-      b=Math.min(255,b+(b-min)*0.10);
-
-      // Character density based on original image
-
-      const index = Math.min(
+      const index=Math.min(
         chars.length-1,
-        Math.floor(original/255*(chars.length-1))
+        Math.floor(
+          brightness/255*(chars.length-1)
+        )
       );
 
       const character=chars[index];
 
       line +=
-        `<span style="color:rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})">${character}</span>`;
+        `<span style="color:rgb(${nr},${ng},${nb})">${character}</span>`;
     }
 
-    // 0.75x gradual animation
+    // Slow progressive formation
 
     const delay=y*16;
 
@@ -580,23 +685,27 @@ function generatePortrait() {
 
   ascii.innerHTML=html;
 
-  // Wings open after face starts forming
+  // Wings animation
 
   setTimeout(()=>{
+
     document.getElementById("leftWing")
       .classList.add("open-left");
 
     document.getElementById("rightWing")
       .classList.add("open-right");
+
   },1000);
 
-  // Final message after portrait animation
+  // Final message
 
   const totalTime=rows*16+2500;
 
   setTimeout(()=>{
+
     document.getElementById("final-message")
       .classList.add("show");
+
   },totalTime);
 }
 
@@ -607,7 +716,9 @@ button.addEventListener("click",()=>{
   if(started) return;
 
   if(!img.complete || !img.naturalWidth) {
+
     alert("Image missing! Please check pinky.jpg.");
+
     return;
   }
 
@@ -616,11 +727,7 @@ button.addEventListener("click",()=>{
 
   document.body.classList.add("revealed");
 
-  // Tornado starts
-
   setTimeout(createTornado,500);
-
-  // Portrait starts forming
 
   setTimeout(generatePortrait,2800);
 
