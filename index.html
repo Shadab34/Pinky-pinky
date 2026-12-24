@@ -5,276 +5,358 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#000000">
-<title>A Surprise for Pinky 👑</title>
+<title>Princess Pinky 👑</title>
 
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
-html, body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-  font-family: Georgia, serif;
+html,body {
+  margin:0;
+  width:100%;
+  min-height:100%;
+  background:#000;
+  font-family:Georgia,serif;
 }
 
-/* OPENING SCREEN */
+/* INTRO */
 
 #intro {
-  position: fixed;
-  inset: 0;
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: linear-gradient(145deg,#ffe4ef,#fff5fa,#ffd0e5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 25px;
-  z-index: 10;
-  transition: opacity 1.2s ease;
+  position:fixed;
+  inset:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:linear-gradient(145deg,#ffe4ef,#fff5fa,#ffd0e5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:24px;
+  z-index:10;
+  transition:opacity 1.2s;
 }
 
-.intro-content {
-  width: 100%;
-  max-width: 420px;
-}
+.intro-content { max-width:420px; }
 
 .crown {
-  font-size: 75px;
-  animation: float 2s infinite ease-in-out;
+  font-size:78px;
+  animation:float 2s infinite;
 }
 
 .intro-title {
-  color: #b33e78;
-  font-size: clamp(40px,12vw,58px);
-  margin: 18px 0;
-  font-weight: normal;
+  font-size:clamp(40px,12vw,58px);
+  color:#b33e78;
+  font-weight:normal;
+  margin:18px 0;
 }
 
 .intro-subtitle {
-  font-family: Arial,sans-serif;
-  letter-spacing: 3px;
-  color: #a65b80;
-  font-size: 12px;
-  line-height: 2;
-  margin-bottom: 45px;
+  font:12px/2 Arial;
+  letter-spacing:3px;
+  color:#a65b80;
+  margin-bottom:45px;
 }
 
 .open-button {
-  background: linear-gradient(135deg,#ec79ae,#c83e83);
-  color: white;
-  border: 0;
-  border-radius: 50px;
-  padding: 18px 35px;
-  font-size: 17px;
-  font-weight: bold;
-  box-shadow: 0 8px 25px #c34c8555;
-  cursor: pointer;
-  animation: pulse 1.8s infinite;
+  border:0;
+  border-radius:50px;
+  padding:18px 32px;
+  background:linear-gradient(135deg,#ec79ae,#c83e83);
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  box-shadow:0 8px 25px #c34c8555;
+  animation:pulse 1.8s infinite;
 }
 
 .intro-footer {
-  color: #b16b8d;
-  margin-top: 45px;
-  font-size: 14px;
+  color:#b16b8d;
+  margin-top:45px;
 }
 
-/* REVEAL SCREEN */
+/* MAIN SCREEN */
 
 #surprise {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  background: #000;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: 12px 5px;
-  overflow: hidden;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 1.5s ease;
-  z-index: 20;
+  position:fixed;
+  inset:0;
+  height:100%;
+  height:100dvh;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  visibility:hidden;
+  opacity:0;
+  padding:10px 4px;
+  transition:opacity 1.5s;
+  z-index:20;
 }
 
 body.revealed #surprise {
-  opacity: 1;
-  visibility: visible;
+  visibility:visible;
+  opacity:1;
 }
 
 body.revealed #intro {
-  opacity: 0;
-  pointer-events: none;
+  opacity:0;
+  pointer-events:none;
 }
 
 .top-message {
-  text-align: center;
-  color: #ffafd0;
-  font-size: clamp(17px,5vw,23px);
-  margin-bottom: 12px;
-  opacity: 0;
-  transition: opacity 2s ease;
+  color:#ffacd0;
+  text-align:center;
+  font-size:clamp(16px,4.5vw,23px);
+  line-height:1.4;
+  margin:0 10px 15px;
+  opacity:0;
+  transition:opacity 2s;
+  z-index:3;
 }
 
 body.revealed .top-message {
-  opacity: 1;
+  opacity:1;
 }
 
-/* ASCII PORTRAIT */
+/* PORTRAIT AREA */
 
-#portrait-container {
-  width: 100%;
-  max-width: 650px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 0 1 auto;
-  min-height: 0;
-  overflow: hidden;
+#portrait-area {
+  width:100%;
+  max-width:650px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 1 auto;
+  min-height:0;
+  overflow:visible;
 }
 
 #ascii {
-  display: block;
-  white-space: pre;
-  text-align: left;
-  font-family: "Courier New", monospace;
-  font-size: clamp(2px, 0.82vw, 4px);
-  line-height: 1.08;
-  font-weight: bold;
-  letter-spacing: 0;
-  margin: 0;
+  margin:0;
+  position:relative;
+  z-index:2;
+  white-space:pre;
+  text-align:left;
+  font-family:"Courier New",monospace;
+  font-size:clamp(2px,.82vw,4px);
+  line-height:1.08;
+  font-weight:bold;
+  letter-spacing:0;
 }
 
 .ascii-row {
-  display: block;
-  opacity: 0;
-  filter: blur(7px);
-  transform: translateY(8px);
-  animation: formFace 0.95s ease forwards;
-  animation-delay: var(--delay);
+  display:block;
+  opacity:0;
+  filter:blur(5px);
+  transform:translateY(5px);
+  animation:formFace .85s ease forwards;
+  animation-delay:var(--delay);
 }
 
 @keyframes formFace {
+  to {
+    opacity:1;
+    filter:blur(0);
+    transform:translateY(0);
+  }
+}
+
+/* TORNADO PARTICLES */
+
+#tornado {
+  position:absolute;
+  inset:-30px;
+  z-index:4;
+  pointer-events:none;
+  overflow:visible;
+}
+
+.tornado-particle {
+  position:absolute;
+  left:50%;
+  top:50%;
+  font-size:15px;
+  color:#ffacd0;
+  text-shadow:0 0 10px #ff5ca9,0 0 20px white;
+  animation:spiral 2.8s ease-in forwards;
+  opacity:0;
+}
+
+@keyframes spiral {
   0% {
-    opacity: 0;
-    filter: blur(7px);
-    transform: translateY(8px);
+    opacity:0;
+    transform:
+      rotate(0deg)
+      translateX(var(--radius))
+      scale(0.2);
+  }
+  25% { opacity:1; }
+  75% { opacity:1; }
+  100% {
+    opacity:0;
+    transform:
+      rotate(1080deg)
+      translateX(0)
+      scale(1.5);
+  }
+}
+
+/* WINGS */
+
+.wing {
+  position:absolute;
+  top:38%;
+  z-index:5;
+  font-size:clamp(35px,10vw,75px);
+  opacity:0;
+  filter:drop-shadow(0 0 12px #ff8ac4);
+  pointer-events:none;
+}
+
+.wing.left { left:-8px; }
+.wing.right { right:-8px; }
+
+.wing.open-left {
+  animation:wingLeft 2.5s ease forwards;
+}
+
+.wing.open-right {
+  animation:wingRight 2.5s ease forwards;
+}
+
+@keyframes wingLeft {
+  0% { opacity:0; transform:translateX(35px) scale(.2) rotate(35deg); }
+  60% { opacity:1; }
+  100% { opacity:.85; transform:translateX(0) scale(1) rotate(-12deg); }
+}
+
+@keyframes wingRight {
+  0% { opacity:0; transform:translateX(-35px) scale(.2) rotate(-35deg); }
+  60% { opacity:1; }
+  100% { opacity:.85; transform:translateX(0) scale(1) rotate(12deg); }
+}
+
+/* WATER RIPPLES */
+
+.ripple {
+  position:absolute;
+  width:35px;
+  height:35px;
+  border:2px solid #ffacd0;
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  opacity:0;
+  pointer-events:none;
+  z-index:1;
+}
+
+.ripple.active {
+  animation:water 3s ease-out infinite;
+}
+
+.ripple:nth-child(2) { animation-delay:1s; }
+.ripple:nth-child(3) { animation-delay:2s; }
+
+@keyframes water {
+  0% {
+    width:30px;
+    height:30px;
+    opacity:.8;
+    box-shadow:0 0 12px #ff8ac4;
   }
   100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+    width:min(95vw,650px);
+    height:min(95vw,650px);
+    opacity:0;
   }
 }
 
 /* FINAL MESSAGE */
 
 #final-message {
-  text-align: center;
-  margin-top: 15px;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all 2s ease;
+  text-align:center;
+  margin-top:15px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 2s;
+  z-index:3;
 }
 
 #final-message.show {
-  opacity: 1;
-  transform: translateY(0);
+  opacity:1;
+  transform:translateY(0);
 }
 
 .final-title {
-  color: #ff9fc7;
-  font-size: clamp(23px,6vw,35px);
-  margin: 5px;
+  color:#ff9fc7;
+  font-size:clamp(23px,6vw,35px);
+  margin:5px;
 }
 
 .final-subtitle {
-  color: #fff0f7;
-  font-size: clamp(13px,3.5vw,17px);
-  margin: 10px;
-  line-height: 1.5;
+  color:#fff;
+  font-size:clamp(13px,3.5vw,17px);
+  line-height:1.5;
+  margin:10px;
 }
 
 .final-pip {
-  color: #ff9fc7;
-  font-family: Arial,sans-serif;
-  letter-spacing: 4px;
-  font-weight: bold;
-  font-size: 13px;
-  margin-top: 17px;
+  color:#ff9fc7;
+  font:bold 13px Arial;
+  letter-spacing:4px;
+  margin-top:17px;
 }
 
 .heart {
-  display: inline-block;
-  animation: pulse 1.3s infinite;
+  display:inline-block;
+  animation:pulse 1.3s infinite;
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.12); }
+  50% { transform:scale(1.15); }
 }
 
 @keyframes float {
-  50% { transform: translateY(-10px); }
+  50% { transform:translateY(-10px); }
 }
 
-/* PHONE DISPLAY */
+/* MOBILE */
 
 @media(max-width:600px) {
-  #surprise {
-    padding: 8px 2px;
-  }
-
   #ascii {
-    font-size: 2.55px;
-    line-height: 1.12;
+    font-size:2.55px;
+    line-height:1.12;
   }
 
-  .top-message {
-    margin-bottom: 15px;
-  }
-
-  #final-message {
-    margin-top: 20px;
-  }
+  #surprise { padding:8px 2px; }
+  .top-message { margin-bottom:15px; }
 }
 
 @media(max-height:700px) {
   #ascii {
-    font-size: 2.2px;
-    line-height: 1.05;
+    font-size:2.2px;
+    line-height:1.05;
   }
-
-  #final-message {
-    margin-top: 8px;
-  }
+  #final-message { margin-top:6px; }
 }
 </style>
 </head>
 
 <body>
 
-<img
-  id="sourceImage"
-  src="pinky.jpg"
-  alt=""
-  style="display:none"
->
+<img id="sourceImage" src="pinky.jpg" alt="" style="display:none">
 
-<!-- OPENING -->
+<!-- INTRO SCREEN -->
 
 <section id="intro">
   <div class="intro-content">
 
     <div class="crown">👑</div>
 
-    <h1 class="intro-title">
-      Princess Pinky
-    </h1>
+    <h1 class="intro-title">Princess Pinky</h1>
 
     <p class="intro-subtitle">
       A LITTLE SPARKLE<br>
@@ -292,16 +374,28 @@ body.revealed .top-message {
   </div>
 </section>
 
-<!-- BLACK REVEAL -->
+<!-- SURPRISE -->
 
 <section id="surprise">
 
   <div class="top-message">
-    ✨ A SPECIAL PERSON DESERVES A SPECIAL SURPRISE ✨
+    ✨ A SPECIAL PERSON DESERVES A<br>
+    SPECIAL SURPRISE ✨
   </div>
 
-  <div id="portrait-container">
+  <div id="portrait-area">
+
+    <div id="tornado"></div>
+
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+
+    <div class="wing left" id="leftWing">🪽</div>
+    <div class="wing right" id="rightWing">🪽</div>
+
     <pre id="ascii"></pre>
+
   </div>
 
   <div id="final-message">
@@ -319,10 +413,8 @@ body.revealed .top-message {
       P I P — PINKY IS PRICELESS
     </div>
 
-    <p style="color:#ffafd0;font-size:20px">
-      <span class="heart">♥</span>
-      Made with love
-      <span class="heart">♥</span>
+    <p style="color:#ffacd0;font-size:20px">
+      ♥ Made with love ♥
     </p>
 
   </div>
@@ -339,12 +431,51 @@ let started = false;
 
 const chars = "@@%%##**++==--::..  ";
 
-/* CREATE BRIGHTER COLOURED ASCII */
+/* TORNADO EFFECT */
+
+function createTornado() {
+
+  const area = document.getElementById("tornado");
+
+  const symbols = ["✦","✧","⋆","✶","♡","·","✺"];
+
+  for(let i=0;i<65;i++) {
+
+    const p = document.createElement("span");
+
+    p.className = "tornado-particle";
+
+    p.textContent =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    const angle = Math.random()*360;
+    const radius = 65 + Math.random()*190;
+
+    p.style.setProperty("--radius",radius+"px");
+
+    p.style.animationDelay =
+      (Math.random()*1.2)+"s";
+
+    p.style.left =
+      (30+Math.random()*40)+"%";
+
+    p.style.top =
+      (20+Math.random()*60)+"%";
+
+    area.appendChild(p);
+  }
+
+  document.querySelectorAll(".ripple").forEach(r => {
+    r.classList.add("active");
+  });
+}
+
+/* BRIGHT COLOURED ASCII PORTRAIT */
 
 function generatePortrait() {
 
-  if (!img.naturalWidth) {
-    alert("Please upload pinky.jpg beside index.html.");
+  if(!img.naturalWidth) {
+    alert("Please upload pinky.jpg beside index.html");
     return;
   }
 
@@ -354,16 +485,14 @@ function generatePortrait() {
   const canvas = document.createElement("canvas");
 
   const ctx = canvas.getContext("2d", {
-    willReadFrequently: true
+    willReadFrequently:true
   });
 
-  const cropX = img.naturalWidth * 0.075;
-  const cropWidth = img.naturalWidth * 0.85;
+  const cropX = img.naturalWidth*0.075;
+  const cropWidth = img.naturalWidth*0.85;
 
   const rows = Math.round(
-    columns *
-    (img.naturalHeight / cropWidth) *
-    0.55
+    columns*(img.naturalHeight/cropWidth)*0.55
   );
 
   canvas.width = columns;
@@ -371,126 +500,129 @@ function generatePortrait() {
 
   ctx.drawImage(
     img,
-    cropX, 0,
-    cropWidth, img.naturalHeight,
-    0, 0,
-    columns, rows
+    cropX,0,
+    cropWidth,img.naturalHeight,
+    0,0,
+    columns,rows
   );
 
   const data = ctx.getImageData(
-    0, 0, columns, rows
+    0,0,columns,rows
   ).data;
 
   let html = "";
 
-  for (let y = 0; y < rows; y++) {
+  for(let y=0;y<rows;y++) {
 
     let line = "";
 
-    for (let x = 0; x < columns; x++) {
+    for(let x=0;x<columns;x++) {
 
-      const i = (y * columns + x) * 4;
+      const i=(y*columns+x)*4;
 
-      let r = data[i];
-      let g = data[i + 1];
-      let b = data[i + 2];
+      let r=data[i];
+      let g=data[i+1];
+      let b=data[i+2];
 
-      const brightness =
-        0.299*r + 0.587*g + 0.114*b;
+      // Original brightness
 
-      // BRIGHTNESS BOOST
-      // Lift shadows and improve facial recognition
+      const original =
+        0.299*r+0.587*g+0.114*b;
 
-      const adjusted = Math.max(
-        0,
-        Math.min(
-          255,
-          (brightness - 85) * 1.55 + 150
-        )
-      );
+      // STRONG SHADOW LIFTING
+      // Makes dark hair and facial shadows visible
 
-      const factor = adjusted / (brightness || 1);
+      const lift = value =>
+        255*Math.pow(value/255,0.58);
 
-      r = Math.min(255, r * factor);
-      g = Math.min(255, g * factor);
-      b = Math.min(255, b * factor);
+      r=lift(r);
+      g=lift(g);
+      b=lift(b);
+
+      // Mix with white to make every character visible
+      // while retaining original colour information
+
+      const mix = 0.48;
+
+      r=r*(1-mix)+255*mix;
+      g=g*(1-mix)+255*mix;
+      b=b*(1-mix)+255*mix;
 
       // Slight colour enhancement
 
-      r = Math.min(255, r * 1.08 + 5);
-      g = Math.min(255, g * 1.08 + 5);
-      b = Math.min(255, b * 1.08 + 5);
+      const max = Math.max(r,g,b);
+      const min = Math.min(r,g,b);
 
-      // Use enhanced brightness for character density
+      r=Math.min(255,r+(r-min)*0.10);
+      g=Math.min(255,g+(g-min)*0.10);
+      b=Math.min(255,b+(b-min)*0.10);
 
-      const charIndex = Math.min(
-        chars.length - 1,
-        Math.floor(
-          adjusted / 255 * (chars.length - 1)
-        )
+      // Character density based on original image
+
+      const index = Math.min(
+        chars.length-1,
+        Math.floor(original/255*(chars.length-1))
       );
 
-      const character = chars[charIndex];
+      const character=chars[index];
 
       line +=
         `<span style="color:rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})">${character}</span>`;
     }
 
-    // SLOW 0.75x REVEAL
-    // Each row begins 19ms after the previous row
+    // 0.75x gradual animation
 
-    const delay = y * 19;
+    const delay=y*16;
 
     html +=
       `<span class="ascii-row" style="--delay:${delay}ms">${line}</span>`;
   }
 
-  ascii.innerHTML = html;
+  ascii.innerHTML=html;
 
-  // Show final message after portrait animation finishes
+  // Wings open after face starts forming
 
-  const totalTime = rows * 19 + 1800;
+  setTimeout(()=>{
+    document.getElementById("leftWing")
+      .classList.add("open-left");
 
-  setTimeout(() => {
+    document.getElementById("rightWing")
+      .classList.add("open-right");
+  },1000);
 
+  // Final message after portrait animation
+
+  const totalTime=rows*16+2500;
+
+  setTimeout(()=>{
     document.getElementById("final-message")
       .classList.add("show");
-
-  }, totalTime);
+  },totalTime);
 }
 
-/* BUTTON CLICK */
+/* OPEN SURPRISE */
 
-button.addEventListener("click", function() {
+button.addEventListener("click",()=>{
 
-  if (started) return;
+  if(started) return;
 
-  started = true;
-  button.disabled = true;
+  if(!img.complete || !img.naturalWidth) {
+    alert("Image missing! Please check pinky.jpg.");
+    return;
+  }
 
-  // Turn screen black
+  started=true;
+  button.disabled=true;
 
   document.body.classList.add("revealed");
 
-  // Start portrait formation
+  // Tornado starts
 
-  setTimeout(() => {
+  setTimeout(createTornado,500);
 
-    generatePortrait();
+  // Portrait starts forming
 
-  }, 1500);
-
-});
-
-/* IMAGE CHECK */
-
-img.addEventListener("error", function() {
-
-  button.addEventListener("click", function() {
-    if (!img.naturalWidth) {
-      alert("Image missing! Upload pinky.jpg.");
-    }
-  }, {once:true});
+  setTimeout(generatePortrait,2800);
 
 });
 
