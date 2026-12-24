@@ -3,232 +3,373 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#ffe5f0">
-<title>Princess Pinky 👑</title>
+
+<title>A Surprise for Pinky 👑</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#ffe5f0,#fff7fb,#ffd5e8);
-  color: #913e68;
-  font-family: Georgia, serif;
-  text-align: center;
-  padding: 25px 10px;
-  overflow-x: hidden;
-}
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-}
-
-.crown {
-  font-size: 48px;
-  animation: float 2s infinite ease-in-out;
-}
-
-h1 {
-  font-size: clamp(38px,8vw,65px);
-  color: #b83d79;
-  margin: 5px 0;
-  font-weight: normal;
-}
-
-.subtitle {
-  font-family: Arial,sans-serif;
-  font-size: 12px;
-  letter-spacing: 4px;
-  color: #b66b91;
-  margin-bottom: 25px;
-}
-
-.card {
-  background: rgba(255,255,255,.85);
-  border-radius: 28px;
-  padding: 25px 12px;
-  box-shadow: 0 15px 45px #c75b8b30;
-  border: 2px solid white;
-}
-
-.heading {
-  font-size: clamp(21px,5vw,30px);
-  margin: 10px 0 22px;
-  color: #b3447a;
-}
-
-.ascii-box {
   width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: #fff9fc;
-  border: 1px solid #f2c2d8;
-  border-radius: 18px;
-  padding: 15px 4px;
-  min-height: 200px;
+  min-height: 100%;
+  font-family: Georgia, serif;
+}
+
+/* FIRST SCREEN */
+
+#intro {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(145deg,#ffe4ef,#fff5fa,#ffd0e5);
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  padding: 25px;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+
+.intro-content {
+  width: 100%;
+  max-width: 420px;
+}
+
+.crown {
+  font-size: 75px;
+  animation: float 2s infinite ease-in-out;
+}
+
+.intro-title {
+  color: #b33e78;
+  font-size: clamp(40px,12vw,58px);
+  margin: 18px 0;
+  font-weight: normal;
+}
+
+.intro-subtitle {
+  font-family: Arial,sans-serif;
+  letter-spacing: 3px;
+  color: #a65b80;
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 45px;
+}
+
+.open-button {
+  background: linear-gradient(135deg,#ec79ae,#c83e83);
+  color: white;
+  border: 0;
+  border-radius: 50px;
+  padding: 18px 35px;
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 8px 25px #c34c8555;
+  cursor: pointer;
+  animation: pulse 1.8s infinite;
+}
+
+.intro-footer {
+  color: #b16b8d;
+  margin-top: 45px;
+  font-size: 14px;
+}
+
+/* BLACK REVEAL SCREEN */
+
+#surprise {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #000;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 12px 5px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease;
+  z-index: 20;
+}
+
+body.revealed #surprise {
+  opacity: 1;
+  visibility: visible;
+}
+
+body.revealed #intro {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top-message {
+  text-align: center;
+  color: #ff9ecb;
+  font-size: clamp(17px,5vw,23px);
+  margin-bottom: 12px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+
+body.revealed .top-message {
+  opacity: 1;
+}
+
+/* ASCII PORTRAIT */
+
+#portrait-container {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
 }
 
 #ascii {
-  display: inline-block;
+  display: block;
   white-space: pre;
   text-align: left;
   font-family: "Courier New", monospace;
-  font-size: clamp(3.3px,0.65vw,5.2px);
-  line-height: 1;
-  letter-spacing: 0;
+  font-size: clamp(2px, 0.82vw, 4px);
+  line-height: 1.08;
   font-weight: bold;
+  letter-spacing: 0;
   margin: 0;
 }
 
-#ascii span {
-  display: inline;
+.ascii-row {
+  display: block;
+  opacity: 0;
+  filter: blur(5px);
+  animation: formFace .7s ease forwards;
+  animation-delay: var(--delay);
 }
 
-.message {
-  font-size: clamp(19px,4vw,27px);
-  line-height: 1.5;
-  margin: 28px 5px 15px;
-  color: #98446c;
+@keyframes formFace {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
 }
 
-.pip {
+/* FINAL MESSAGE */
+
+#final-message {
+  text-align: center;
+  margin-top: 15px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 2s ease;
+}
+
+#final-message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-title {
+  color: #ff8fbe;
+  font-size: clamp(23px,6vw,35px);
+  margin: 5px;
+}
+
+.final-subtitle {
+  color: #fff0f7;
+  font-size: clamp(13px,3.5vw,17px);
+  margin: 10px;
+}
+
+.final-pip {
+  color: #ff8fbe;
   font-family: Arial,sans-serif;
-  font-size: 14px;
+  letter-spacing: 4px;
   font-weight: bold;
-  letter-spacing: 5px;
-  color: #d34e91;
-  margin-top: 22px;
-}
-
-.footer {
-  margin-top: 22px;
-  color: #ad6b8c;
-  font-size: 14px;
+  font-size: 13px;
+  margin-top: 17px;
 }
 
 .heart {
   display: inline-block;
-  animation: pulse 1.2s infinite;
+  animation: pulse 1.3s infinite;
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.3); }
+  50% { transform: scale(1.12); }
 }
 
 @keyframes float {
-  50% { transform: translateY(-9px); }
+  50% { transform: translateY(-10px); }
 }
 
-@media(max-width:600px) {
-  body {
-    padding: 18px 8px;
-  }
+/* MOBILE */
 
-  .card {
-    padding: 20px 7px;
+@media(max-width:600px) {
+  #surprise {
+    padding: 8px 2px;
   }
 
   #ascii {
-    font-size: 3.8px;
-    line-height: 3.8px;
+    font-size: 2.55px;
+    line-height: 1.12;
   }
 
-  .ascii-box {
-    padding: 12px 2px;
+  .top-message {
+    margin-bottom: 15px;
+  }
+
+  #final-message {
+    margin-top: 20px;
   }
 }
+
+@media(max-height:700px) {
+  #ascii {
+    font-size: 2.2px;
+    line-height: 1.05;
+  }
+
+  #final-message {
+    margin-top: 8px;
+  }
+}
+
 </style>
 </head>
 
 <body>
 
-<!-- Hidden original photo: used only to generate ASCII -->
+<!-- ORIGINAL IMAGE IS NEVER DISPLAYED -->
+
 <img
   id="sourceImage"
   src="pinky.jpg"
   alt=""
   style="display:none"
-  crossorigin="anonymous"
 >
 
-<div class="container">
+<!-- INTRODUCTION -->
 
-  <div class="crown">👑</div>
+<section id="intro">
 
-  <h1>Princess Pinky</h1>
+  <div class="intro-content">
 
-  <p class="subtitle">
-    A LITTLE SPARKLE · A LOT OF MAGIC
-  </p>
+    <div class="crown">👑</div>
 
-  <div class="card">
+    <h1 class="intro-title">
+      Princess Pinky
+    </h1>
 
-    <div class="heading">
-      ✧ The Beautiful Pinky ✧
-    </div>
-
-    <div class="ascii-box">
-      <pre id="ascii">Creating Pinky's portrait... 💗</pre>
-    </div>
-
-    <p class="message">
-      "Some people make the world prettier
-      just by being in it."
-      <span class="heart">💗</span>
+    <p class="intro-subtitle">
+      A LITTLE SPARKLE<br>
+      A LOT OF MAGIC ✨
     </p>
 
-    <div class="pip">
+    <button class="open-button" id="openButton">
+      💗 Open Your Surprise 💗
+    </button>
+
+    <p class="intro-footer">
+      Someone special made this just for you ♡
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SURPRISE -->
+
+<section id="surprise">
+
+  <div class="top-message">
+    ✨ A SPECIAL PERSON DESERVES A SPECIAL SURPRISE ✨
+  </div>
+
+  <div id="portrait-container">
+    <pre id="ascii"></pre>
+  </div>
+
+  <div id="final-message">
+
+    <h2 class="final-title">
+      Princess Pinky 👑
+    </h2>
+
+    <p class="final-subtitle">
+      Some smiles make the world beautiful. Yours is one of them. 💗
+    </p>
+
+    <div class="final-pip">
       P I P — PINKY IS PRICELESS
     </div>
 
+    <p style="color:#ff9ecb;font-size:20px">
+      <span class="heart">♥</span>
+      Made with love
+      <span class="heart">♥</span>
+    </p>
+
   </div>
 
-  <div class="footer">
-    Made with ♡ especially for Pinky
-  </div>
-
-</div>
+</section>
 
 <script>
 
 const img = document.getElementById("sourceImage");
-const output = document.getElementById("ascii");
+const ascii = document.getElementById("ascii");
+const button = document.getElementById("openButton");
 
-// Dark to light ASCII characters
-const characters = "@%#*+=-:. ";
+let started = false;
 
-function createPortrait() {
+const chars = "@@%%##**++==--::..  ";
 
-  if (!img.naturalWidth) return;
+/* GENERATE COLOURED ASCII */
+
+function generatePortrait() {
+
+  if (!img.naturalWidth) {
+    alert("Please check pinky.jpg in your GitHub repository.");
+    return;
+  }
 
   const mobile = window.innerWidth < 600;
 
-  // More columns = more facial detail
-  const columns = mobile ? 88 : 145;
+  const columns = mobile ? 180 : 250;
 
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d", {
     willReadFrequently: true
   });
 
-  // Crop white side margins from the uploaded photograph
+  // Remove the white side margins from the original photo
+
   const cropX = img.naturalWidth * 0.075;
   const cropWidth = img.naturalWidth * 0.85;
 
-  const cropY = 0;
-  const cropHeight = img.naturalHeight;
-
-  // Correct proportions for character cell dimensions
   const rows = Math.round(
-    columns * (cropHeight / cropWidth) * 0.50
+    columns *
+    (img.naturalHeight / cropWidth) *
+    0.55
   );
 
   canvas.width = columns;
@@ -236,89 +377,116 @@ function createPortrait() {
 
   ctx.drawImage(
     img,
-    cropX, cropY,
-    cropWidth, cropHeight,
+    cropX, 0,
+    cropWidth, img.naturalHeight,
     0, 0,
     columns, rows
   );
 
-  const pixels = ctx.getImageData(
-    0, 0,
-    columns, rows
+  const data = ctx.getImageData(
+    0, 0, columns, rows
   ).data;
 
-  let result = "";
+  let html = "";
 
   for (let y = 0; y < rows; y++) {
 
+    let line = "";
+
     for (let x = 0; x < columns; x++) {
 
-      const index = (y * columns + x) * 4;
+      const i = (y * columns + x) * 4;
 
-      let r = pixels[index];
-      let g = pixels[index + 1];
-      let b = pixels[index + 2];
+      let r = data[i];
+      let g = data[i + 1];
+      let b = data[i + 2];
 
-      // Improve contrast while retaining original colours
+      // Enhance contrast for facial details
+
       const brightness =
-        0.299 * r + 0.587 * g + 0.114 * b;
+        0.299*r + 0.587*g + 0.114*b;
 
-      const enhanced = Math.max(
+      const adjusted = Math.max(
         0,
-        Math.min(255, (brightness - 110) * 1.35 + 110)
+        Math.min(255, (brightness - 120) * 1.55 + 120)
       );
 
-      const factor = enhanced / (brightness || 1);
+      const factor = adjusted / (brightness || 1);
 
       r = Math.min(255, r * factor);
       g = Math.min(255, g * factor);
       b = Math.min(255, b * factor);
 
-      const charIndex = Math.min(
-        characters.length - 1,
+      // Preserve original colour tones
+
+      const index = Math.min(
+        chars.length - 1,
         Math.floor(
-          (brightness / 255) * (characters.length - 1)
+          brightness / 255 * (chars.length - 1)
         )
       );
 
-      const character = characters[charIndex];
+      const character = chars[index];
 
-      result +=
+      line +=
         `<span style="color:rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})">${character}</span>`;
     }
 
-    result += "\n";
+    // Every row appears with a progressive delay
+
+    const delay = (y * 14);
+
+    html +=
+      `<span class="ascii-row" style="--delay:${delay}ms">${line}</span>`;
   }
 
-  output.innerHTML = result;
+  ascii.innerHTML = html;
+
+  // Show final message after the portrait forms
+
+  const totalTime = rows * 14 + 1500;
+
+  setTimeout(() => {
+    document.getElementById("final-message")
+      .classList.add("show");
+  }, totalTime);
 }
 
-function loadPortrait() {
+/* BUTTON ACTION */
 
-  if (img.complete && img.naturalWidth) {
-    createPortrait();
-  } else {
-    output.textContent =
-      "Please check that pinky.jpg is uploaded beside index.html.";
-  }
-}
+button.addEventListener("click", function() {
 
-img.addEventListener("load", createPortrait);
+  if (started) return;
 
-img.addEventListener("error", () => {
-  output.textContent =
-    "Image not found! Please upload pinky.jpg.";
+  started = true;
+
+  button.disabled = true;
+
+  // Turn screen black
+
+  document.body.classList.add("revealed");
+
+  // Generate portrait
+
+  setTimeout(() => {
+
+    generatePortrait();
+
+  }, 1200);
+
 });
 
-window.addEventListener("resize", () => {
-  clearTimeout(window.resizeTimer);
+/* CHECK IMAGE */
 
-  window.resizeTimer = setTimeout(
-    createPortrait, 250
-  );
+img.addEventListener("error", function() {
+
+  button.addEventListener("click", function() {
+    if (!img.naturalWidth) {
+      alert("Image missing! Upload pinky.jpg beside index.html.");
+    }
+  }, {once:true});
+
 });
-
-loadPortrait();
 
 </script>
 
